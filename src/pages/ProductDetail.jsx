@@ -3,42 +3,54 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import Button from "../components/Button";
 import ProductCard from "../components/ProductCard";
-import ProductVisual from "../components/ProductVisual";
+import ProductImage from "../components/ProductImage";
 import SectionTitle from "../components/SectionTitle";
-import { LoadingGrid, Message } from "../components/States";
-import { usePageTitle } from "../hooks/usePageTitle";
-import { useProducts } from "../hooks/useProducts";
+import { Message } from "../components/States";
+import { getProductBySlug, getRelatedProducts } from "../data/catalog";
+import { usePageMeta } from "../hooks/usePageMeta";
+import { assetUrl } from "../utils/assets";
 import { productMessage, whatsappUrl } from "../utils/whatsapp";
 
 export default function ProductDetail() {
   const { slug } = useParams();
   const navigate = useNavigate();
-  const { products, loading, error, retry } = useProducts();
-  const product = products.find((p) => p.slug === slug);
+  const product = getProductBySlug(slug);
   const [shot, setShot] = useState(0);
   useEffect(() => setShot(0), [slug]);
-  usePageTitle(product ? `${product.name} - ${product.category.name}` : "Detail Produk");
+  usePageMeta(
+    product
+      ? {
+          title: `${product.name} - ${product.category}`,
+          description: `${product.name} (${product.category}) di Central Aluminium Purwokerto. Konsultasikan harga, spesifikasi, dan ketersediaan via WhatsApp.`,
+          image: product.image ? assetUrl(product.image) : undefined,
+          jsonLd: {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            name: product.name,
+            category: product.category,
+            ...(product.image && { image: new URL(assetUrl(product.image), window.location.origin).href }),
+          },
+        }
+      : { title: "Produk Tidak Ditemukan", noindex: true },
+  );
 
-  if (loading || error || !product)
+  if (!product)
     return (
       <section className="section">
         <div className="container">
-          {loading ? (
-            <LoadingGrid />
-          ) : error ? (
-            <Message title="Produk gagal dimuat" text="Periksa koneksi Anda." action="Coba Lagi" onAction={retry} />
-          ) : (
-            <Message title="Produk tidak ditemukan" text="Produk ini tidak tersedia." action="Kembali ke Katalog" onAction={() => navigate("/products")} />
-          )}
+          <Message title="Produk tidak ditemukan" text="Produk ini tidak tersedia." action="Kembali ke Katalog" onAction={() => navigate("/products")} />
         </div>
       </section>
     );
 
-  const first = product.id - 1;
-  const gallery = [first, first + 1, first + 2];
-  const related = products
-    .filter((p) => p.category.slug === product.category.slug && p.id !== product.id)
-    .slice(0, 3);
+  // Foto dari data produk; jika belum ada, tampilkan 3 ilustrasi sementara sesuai desain.
+  const photos = [product.image, ...product.gallery].filter(Boolean);
+  const gallery = photos.length
+    ? photos.map((src) => ({ src }))
+    : [0, 1, 2].map((i) => ({ index: product.id - 1 + i }));
+  const current = gallery[Math.min(shot, gallery.length - 1)];
+  const alt = `${product.name} - ${product.category}`;
+  const related = getRelatedProducts(product);
 
   return (
     <>
@@ -52,27 +64,29 @@ export default function ProductDetail() {
       <section className="section detail-section">
         <div className="container detail-grid">
           <div className="detail-gallery">
-            <ProductVisual index={gallery[shot]} />
-            <div className="thumbs">
-              {gallery.map((index, i) => (
-                <button
-                  key={index}
-                  className={i === shot ? "active" : ""}
-                  onClick={() => setShot(i)}
-                  aria-label={`Tampilkan gambar ${i + 1}`}
-                >
-                  <ProductVisual index={index} compact />
-                </button>
-              ))}
-            </div>
+            <ProductImage src={current.src} alt={alt} index={current.index} priority />
+            {gallery.length > 1 && (
+              <div className="thumbs">
+                {gallery.map((item, i) => (
+                  <button
+                    key={item.src ?? item.index}
+                    className={i === shot ? "active" : ""}
+                    onClick={() => setShot(i)}
+                    aria-label={`Tampilkan gambar ${i + 1}`}
+                  >
+                    <ProductImage src={item.src} alt={`${alt} - gambar ${i + 1}`} index={item.index} compact />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
           <div className="detail-copy">
             <div className="eyebrow">
               <span />
-              {product.category.name}
+              {product.category}
             </div>
             <h1>{product.name}</h1>
-            <p className="detail-code">Kode produk: {product.code}</p>
+            {product.code && <p className="detail-code">Kode produk: {product.code}</p>}
             <p className="lead">{product.description}</p>
             <div className="info-alert">
               <Phone size={20} />
@@ -81,15 +95,17 @@ export default function ProductDetail() {
             <Button href={whatsappUrl(productMessage(product.name))} className="detail-cta">
               <Phone size={19} /> Konsultasi Harga via WhatsApp
             </Button>
-            <div className="spec-box">
-              <h3>Spesifikasi Produk</h3>
-              {Object.entries(product.specifications).map(([label, value]) => (
-                <div key={label}>
-                  <span>{label}</span>
-                  <strong>{value}</strong>
-                </div>
-              ))}
-            </div>
+            {product.specifications && (
+              <div className="spec-box">
+                <h3>Spesifikasi Produk</h3>
+                {Object.entries(product.specifications).map(([label, value]) => (
+                  <div key={label}>
+                    <span>{label}</span>
+                    <strong>{value}</strong>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </section>

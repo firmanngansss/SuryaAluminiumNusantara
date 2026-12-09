@@ -1,9 +1,9 @@
 import Button from "../components/Button";
 import PageHero from "../components/PageHero";
-import { usePageTitle } from "../hooks/usePageTitle";
+import { usePageMeta } from "../hooks/usePageMeta";
 
 export default function NotFound() {
-  usePageTitle("Halaman Tidak Ditemukan");
+  usePageMeta({ title: "Halaman Tidak Ditemukan", noindex: true });
   return (
     <>
       <PageHero eyebrow="404" title="Halaman tidak ditemukan." description="Alamat yang Anda buka tidak tersedia." />

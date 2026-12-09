@@ -3,7 +3,7 @@ import Advantages from "../components/Advantages";
 import PageHero from "../components/PageHero";
 import SectionTitle from "../components/SectionTitle";
 import WhatsAppCta from "../components/WhatsAppCta";
-import { usePageTitle } from "../hooks/usePageTitle";
+import { usePageMeta } from "../hooks/usePageMeta";
 import { HERO_IMAGE } from "../utils/assets";
 
 const values = [
@@ -14,7 +14,10 @@ const values = [
 ];
 
 export default function About() {
-  usePageTitle("Tentang Kami");
+  usePageMeta({
+    title: "Tentang Kami",
+    description: "Kenali Central Aluminium Purwokerto, usaha penjualan produk aluminium dan material konstruksi di Purwokerto: profil, visi, misi, dan nilai kami.",
+  });
   return (
     <>
       <PageHero

@@ -1,7 +1,7 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 import Logo from "./Logo";
-import { categories } from "../services/productService";
+import { categories } from "../data/catalog";
 import { BUSINESS } from "../utils/business";
 import { whatsappUrl } from "../utils/whatsapp";
 

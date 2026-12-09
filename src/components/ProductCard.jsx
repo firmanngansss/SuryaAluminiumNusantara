@@ -1,16 +1,16 @@
 import { ArrowRight, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
-import ProductVisual from "./ProductVisual";
+import ProductImage from "./ProductImage";
 import { productMessage, whatsappUrl } from "../utils/whatsapp";
 
 export default function ProductCard({ product }) {
   return (
     <article className="product-card">
-      <ProductVisual index={product.id - 1} />
+      <ProductImage src={product.image} alt={`${product.name} - ${product.category}`} index={product.id - 1} />
       <div className="product-info">
         <div className="product-meta">
-          <span>{product.category.name}</span>
-          <small>{product.code}</small>
+          <span>{product.category}</span>
+          {product.code && <small>{product.code}</small>}
         </div>
         <h3>{product.name}</h3>
         <p>{product.description}</p>

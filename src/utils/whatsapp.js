@@ -7,4 +7,4 @@ export const whatsappUrl = (message = GENERAL_MESSAGE) =>
   `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(message)}`;
 
 export const productMessage = (name) =>
-  `Halo Central Aluminium, saya ingin bertanya mengenai produk ${name}. Mohon informasi harga, spesifikasi, dan ketersediaannya.`;
+  `Halo Central Aluminium, saya tertarik dengan produk ${name}. Boleh minta informasi lebih lanjut?`;

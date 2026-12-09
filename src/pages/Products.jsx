@@ -3,24 +3,26 @@ import { useSearchParams } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import Pagination from "../components/Pagination";
 import ProductCard from "../components/ProductCard";
-import { LoadingGrid, Message } from "../components/States";
+import { Message } from "../components/States";
 import WhatsAppCta from "../components/WhatsAppCta";
-import { usePageTitle } from "../hooks/usePageTitle";
-import { useProducts } from "../hooks/useProducts";
-import { categories } from "../services/productService";
+import { categories, products } from "../data/catalog";
+import { usePageMeta } from "../hooks/usePageMeta";
 
 const PAGE_SIZE = 9;
 
 export default function Products() {
-  usePageTitle("Katalog Produk");
-  const { products, loading, error, retry } = useProducts();
+  usePageMeta({
+    title: "Katalog Produk",
+    description:
+      "Katalog produk aluminium dan material konstruksi Central Aluminium Purwokerto. Cari produk, pilih kategori, dan konsultasikan via WhatsApp.",
+  });
   const [params, setParams] = useSearchParams();
   const category = params.get("category") ?? "";
   const search = params.get("q") ?? "";
 
   const filtered = products.filter(
     (p) =>
-      (!category || p.category.slug === category) &&
+      (!category || p.categorySlug === category) &&
       p.name.toLowerCase().includes(search.trim().toLowerCase()),
   );
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
@@ -72,11 +74,7 @@ export default function Products() {
           <div className="result-count">
             <strong>{filtered.length}</strong> produk ditemukan <span>•</span> Data produk masih berupa placeholder
           </div>
-          {loading ? (
-            <LoadingGrid />
-          ) : error ? (
-            <Message title="Produk gagal dimuat" text="Periksa koneksi Anda." action="Coba Lagi" onAction={retry} />
-          ) : visible.length ? (
+          {visible.length ? (
             <>
               <div className="product-grid">
                 {visible.map((p) => (

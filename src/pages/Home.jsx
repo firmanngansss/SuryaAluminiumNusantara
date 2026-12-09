@@ -4,12 +4,11 @@ import Advantages from "../components/Advantages";
 import Button from "../components/Button";
 import ProductCard from "../components/ProductCard";
 import SectionTitle from "../components/SectionTitle";
-import { LoadingGrid, Message } from "../components/States";
 import WhatsAppCta from "../components/WhatsAppCta";
-import { usePageTitle } from "../hooks/usePageTitle";
-import { useProducts } from "../hooks/useProducts";
-import { categories } from "../services/productService";
+import { categories, getFeaturedProducts } from "../data/catalog";
+import { usePageMeta } from "../hooks/usePageMeta";
 import { HERO_IMAGE } from "../utils/assets";
+import { BUSINESS } from "../utils/business";
 
 const trust = [
   [Layers, "Pilihan Produk", "Beragam kebutuhan material"],
@@ -19,8 +18,19 @@ const trust = [
 ];
 
 export default function Home() {
-  usePageTitle();
-  const { products, loading, error, retry } = useProducts();
+  usePageMeta({
+    description:
+      "Central Aluminium Purwokerto menyediakan produk aluminium dan kebutuhan material konstruksi untuk proyek Anda. Lihat katalog dan konsultasikan via WhatsApp.",
+    image: HERO_IMAGE,
+    // Hanya data yang sudah pasti; alamat, jam buka, dan rating sengaja tidak dimasukkan.
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      name: BUSINESS.name,
+      telephone: `+${BUSINESS.whatsapp}`,
+      areaServed: BUSINESS.city,
+    },
+  });
 
   return (
     <>
@@ -145,17 +155,11 @@ export default function Home() {
               Lihat Semua Produk <ArrowRight size={18} />
             </Link>
           </div>
-          {loading ? (
-            <LoadingGrid />
-          ) : error ? (
-            <Message title="Produk gagal dimuat" text="Periksa koneksi Anda." action="Coba Lagi" onAction={retry} />
-          ) : (
-            <div className="product-grid">
-              {products.slice(0, 3).map((p) => (
-                <ProductCard key={p.id} product={p} />
-              ))}
-            </div>
-          )}
+          <div className="product-grid">
+            {getFeaturedProducts(3).map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
         </div>
       </section>
 

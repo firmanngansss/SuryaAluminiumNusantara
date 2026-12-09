@@ -3,8 +3,8 @@ import { useState } from "react";
 import Button from "../components/Button";
 import PageHero from "../components/PageHero";
 import SectionTitle from "../components/SectionTitle";
-import { usePageTitle } from "../hooks/usePageTitle";
-import { categories } from "../services/productService";
+import { usePageMeta } from "../hooks/usePageMeta";
+import { categories } from "../data/catalog";
 import { BUSINESS } from "../utils/business";
 import { whatsappUrl } from "../utils/whatsapp";
 import { validateInquiry } from "../utils/validation";
@@ -12,7 +12,10 @@ import { validateInquiry } from "../utils/validation";
 const empty = { name: "", phone: "", email: "", category: "", message: "" };
 
 export default function Contact() {
-  usePageTitle("Kontak");
+  usePageMeta({
+    title: "Kontak",
+    description: "Hubungi Central Aluminium Purwokerto via WhatsApp untuk informasi produk aluminium dan material konstruksi.",
+  });
   const [form, setForm] = useState(empty);
   const [errors, setErrors] = useState({});
   const [sentUrl, setSentUrl] = useState(null);
