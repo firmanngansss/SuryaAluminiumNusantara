@@ -1,0 +1,10 @@
+{
+  "description": "Professional website for Central Aluminium Purwokerto showcasing aluminum products and construction materials with integrated WhatsApp lead generation and product catalog features.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
