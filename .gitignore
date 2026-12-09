@@ -19,3 +19,7 @@ logs/
 # beside it.
 /.plugins/
 /.opencode-skills/
+!.env.example
+
+# Status lokal Cloudflare/Wrangler (tidak dipakai)
+.wrangler/

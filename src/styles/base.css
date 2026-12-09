@@ -1,0 +1,49 @@
+:root {
+  --navy: #172b4d;
+  --navy-deep: #0d1d36;
+  --orange: #f28c28;
+  --silver: #bfc5cc;
+  --light: #f5f6f8;
+  --ink: #172033;
+  --slate: #637083;
+  --line: #e4e7eb;
+  --white: #fff;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: var(--ink);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+.container {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+}
+.text-navy {
+  color: var(--navy);
+}
+.text-white {
+  color: #fff;
+}
+.text-silver {
+  color: var(--silver);
+}
+.text-slate {
+  color: #738094;
+}

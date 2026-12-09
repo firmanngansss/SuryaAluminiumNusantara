@@ -13,10 +13,16 @@ A Vite development server is **already running** on `$PORT` (default 8443). You 
 
 This is the canonical project structure. Start with task-relevant files below. Only follow imports or inspect other files when required, when a documented path is missing, or when the repository contradicts this guide.
 
-- `src/main.tsx` - React entrypoint; imports `src/index.css` and mounts `src/App.tsx` into the `#root` element
-- `src/App.tsx` - Primary application component and the usual starting point for UI work
-- `src/index.css` - Global CSS entrypoint and Tailwind CSS v4 import
-- `index.html` - Vite HTML shell containing the `#root` element and loading `src/main.tsx`
+- `src/main.jsx` - React entrypoint; imports `src/index.css` and mounts `src/App.jsx`
+- `src/App.jsx` - Route definitions (React Router)
+- `src/pages`, `src/layouts`, `src/components` - UI
+- `src/data/products.js` - Katalog produk (edit file ini untuk menambah/mengubah produk); `src/data/catalog.js` mengolahnya
+- `public/images/{logo,products,portfolio,banners,general}` - Semua gambar lokal
+- `scripts/generate-seo.mjs` - Membuat sitemap.xml dan robots.txt saat build
+- Tidak ada database, login, atau backend: website statis
+- `src/hooks`, `src/utils` - Shared logic; business contact data is in `src/utils/business.js`
+- `src/styles` - Global CSS split by area, imported by `src/index.css`
+- `index.html` - Vite HTML shell containing the `#root` element and loading `src/main.jsx`
 - `package.json` - Project dependencies and the Vite build, development, preview, and formatting scripts
 - `vite.config.ts` - Vite configuration with React, Tailwind CSS v4, and Figma Make plugins plus the `@` alias for `src`
 - `.mise.toml` - Toolchain versions for Node.js and pnpm
@@ -32,6 +38,6 @@ This is the canonical project structure. Start with task-relevant files below. O
 
 This project uses **Tailwind CSS v4** through the `@tailwindcss/vite` plugin configured in `vite.config.ts`. `src/index.css` imports Tailwind with `@import 'tailwindcss';`. Use Tailwind utility classes directly in JSX and put global CSS or Tailwind v4 theme customization in `src/index.css`. This scaffold does not need a Tailwind config file or PostCSS config.
 
-`src/main.tsx` imports `src/index.css`, so global font wiring belongs in `src/index.css`. Keep CSS `@import` statements first, then add any `@font-face` rules and font-family defaults there.
+`src/main.jsx` imports `src/index.css`, so global font wiring belongs in `src/index.css`. Keep CSS `@import` statements first, then add any `@font-face` rules and font-family defaults there.
 
 Tailwind emits utility classes in `@layer utilities`, and CSS outside any cascade layer overrides every layer regardless of specificity. Put global element styles, such as resets and defaults for `body`, headings, `button`, or `input`, inside `@layer base { ... }` so utility classes on those elements still apply. Tailwind's Preflight already applies `box-sizing: border-box`, removes default margins, and sets `font: inherit` on form controls, so do not repeat those rules.
