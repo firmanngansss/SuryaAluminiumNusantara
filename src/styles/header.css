@@ -1,0 +1,148 @@
+.topbar {
+  height: 35px;
+  background: var(--navy-deep);
+  color: #b7c0ce;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+.topbar-inner,
+.topbar-inner div,
+.topbar-inner div span {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+.topbar-inner {
+  justify-content: space-between;
+}
+.topbar-inner div {
+  gap: 28px;
+}
+.topbar-inner div span {
+  gap: 6px;
+}
+.header {
+  height: 83px;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid rgba(23, 43, 77, 0.08);
+}
+.header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo-button {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+}
+.logo-mark {
+  width: 36px;
+  height: 38px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  transform: skew(-9deg);
+}
+.logo-mark span {
+  display: block;
+  width: 9px;
+  background: var(--orange);
+}
+.logo-mark span:nth-child(1) {
+  height: 23px;
+}
+.logo-mark span:nth-child(2) {
+  height: 34px;
+  background: var(--navy);
+}
+.logo-mark span:nth-child(3) {
+  height: 28px;
+  background: var(--silver);
+}
+.logo strong,
+.logo small {
+  display: block;
+}
+.logo strong {
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+.logo small {
+  font-size: 8px;
+  letter-spacing: 0.35em;
+  margin-top: 3px;
+}
+.nav {
+  display: flex;
+  gap: 34px;
+  align-items: center;
+  margin-left: auto;
+  margin-right: 36px;
+}
+.nav > a:not(.btn) {
+  border: 0;
+  background: none;
+  color: #465267;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 31px 0;
+  position: relative;
+}
+.nav > a.active {
+  color: var(--navy);
+}
+.nav > a.active:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  height: 2px;
+  background: var(--orange);
+}
+.btn {
+  border: 1px solid transparent;
+  min-height: 47px;
+  padding: 0 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition: 0.25s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(13, 29, 54, 0.15);
+}
+.btn-primary {
+  background: var(--orange);
+  color: #fff;
+}
+.btn-secondary {
+  background: #fff;
+  color: var(--navy);
+  border-color: #ccd2da;
+}
+.btn-light {
+  background: #fff;
+  color: var(--navy);
+}
+.mobile-contact,
+.menu-button {
+  display: none;
+}
