@@ -72,7 +72,7 @@ export default function Products() {
             </label>
           </div>
           <div className="result-count">
-            <strong>{filtered.length}</strong> produk ditemukan <span>•</span> Data produk masih berupa placeholder
+            <strong>{filtered.length}</strong> produk ditemukan <span>•</span> Hubungi kami untuk ukuran dan ketersediaan
           </div>
           {visible.length ? (
             <>
