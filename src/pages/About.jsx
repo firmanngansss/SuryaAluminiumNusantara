@@ -1,4 +1,4 @@
-import { MapPin, MessageCircle, Package, Phone } from "lucide-react";
+import { Layers, MapPin, MessageCircle, Package, Phone, Target } from "lucide-react";
 import Advantages from "../components/Advantages";
 import PageHero from "../components/PageHero";
 import SectionTitle from "../components/SectionTitle";
@@ -48,6 +48,26 @@ export default function About() {
               <br />
               NUSANTARA
             </div>
+          </div>
+        </div>
+      </section>
+      <section className="section vision-section">
+        <div className="container vision-grid">
+          <div className="vision-card dark">
+            <Target size={32} />
+            <span>VISI</span>
+            <h3>Menjadi toko aluminium dan material konstruksi yang dapat diandalkan di Purwokerto dan sekitarnya.</h3>
+          </div>
+          <div className="vision-card">
+            <Layers size={32} />
+            <span>MISI</span>
+            <h3>Melayani kebutuhan material pelanggan dengan jujur dan jelas.</h3>
+            <ul>
+              <li>Menyediakan pilihan produk aluminium dan material konstruksi sesuai kebutuhan.</li>
+              <li>Memberikan informasi produk yang jelas dan tidak menyesatkan.</li>
+              <li>Melayani konsultasi dengan ramah dan mudah dihubungi lewat WhatsApp.</li>
+              <li>Menjaga kepercayaan pelanggan melalui pelayanan yang profesional.</li>
+            </ul>
           </div>
         </div>
       </section>
