@@ -1,4 +1,4 @@
-import { ArrowRight, Building2, Check, ChevronRight, Layers, Phone, ShieldCheck, Truck, Users } from "lucide-react";
+import { ArrowRight, Building2, Check, ChevronRight, Layers, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 import Advantages from "../components/Advantages";
 import Button from "../components/Button";
@@ -8,28 +8,21 @@ import WhatsAppCta from "../components/WhatsAppCta";
 import { categories, getFeaturedProducts } from "../data/catalog";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { HERO_IMAGE } from "../utils/assets";
-import { BUSINESS } from "../utils/business";
+import { BUSINESS, LOGO } from "../utils/business";
+import { localBusinessJsonLd } from "../utils/seo";
 
 const trust = [
-  [Layers, "Pilihan Produk", "Beragam kebutuhan material"],
-  [ShieldCheck, "Kualitas Terjaga", "Produk pilihan untuk proyek"],
-  [Users, "Konsultasi Responsif", "Membantu kebutuhan Anda"],
-  [Truck, "Layanan Pengiriman", "Informasi area menyusul"],
+  [Layers, "Pilihan Produk", "Aluminium dan material konstruksi"],
+  [MapPin, "Lokasi Toko", `${BUSINESS.district}, ${BUSINESS.regency}`],
+  [MessageCircle, "Konsultasi WhatsApp", "Tanyakan produk yang Anda cari"],
+  [Phone, "Telepon / WhatsApp", BUSINESS.phoneDisplay],
 ];
 
 export default function Home() {
   usePageMeta({
     description:
-      "Central Aluminium Purwokerto menyediakan produk aluminium dan kebutuhan material konstruksi untuk proyek Anda. Lihat katalog dan konsultasikan via WhatsApp.",
-    image: HERO_IMAGE,
-    // Hanya data yang sudah pasti; alamat, jam buka, dan rating sengaja tidak dimasukkan.
-    jsonLd: {
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      name: BUSINESS.name,
-      telephone: `+${BUSINESS.whatsapp}`,
-      areaServed: BUSINESS.city,
-    },
+      `${BUSINESS.name} menyediakan produk aluminium dan kebutuhan material konstruksi di ${BUSINESS.district}, ${BUSINESS.regency}. Lihat katalog dan konsultasikan via WhatsApp.`,
+    jsonLd: localBusinessJsonLd(),
   });
 
   return (
@@ -40,16 +33,16 @@ export default function Home() {
         <div className="container hero-content">
           <div className="hero-copy">
             <div className="hero-tag">
-              <span /> Partner Material Aluminium Tepercaya
+              <span /> Aluminium &amp; Material Konstruksi
             </div>
             <h1>
-              Material Berkualitas.
+              Kebutuhan Aluminium
               <br />
-              <em>Proyek Lebih Pasti.</em>
+              <em>Untuk Proyek Anda.</em>
             </h1>
             <p>
-              Central Aluminium Purwokerto menyediakan beragam produk aluminium dan kebutuhan material
-              konstruksi untuk mendukung proyek Anda.
+              {BUSINESS.name} menyediakan produk aluminium dan kebutuhan material konstruksi di{" "}
+              {BUSINESS.district}, {BUSINESS.regency}. Konsultasikan kebutuhan Anda langsung via WhatsApp.
             </p>
             <div className="hero-actions">
               <Button to="/products">
@@ -94,26 +87,25 @@ export default function Home() {
               <div />
             </div>
             <div className="image-badge">
-              <strong>CA</strong>
+              <img src={LOGO.mark} alt="" width="44" height="44" />
               <span>
-                Central Aluminium
+                Surya Aluminium
                 <br />
-                Purwokerto
+                Nusantara
               </span>
             </div>
           </div>
           <div className="intro-copy">
             <SectionTitle eyebrow="Tentang Kami" title="Mendukung setiap proyek dengan material yang tepat." />
             <p className="lead">
-              Central Aluminium Purwokerto adalah usaha yang bergerak di bidang penjualan produk aluminium dan
-              kebutuhan material konstruksi.
+              {BUSINESS.name} adalah usaha yang bergerak di bidang penjualan produk aluminium dan kebutuhan
+              material konstruksi, berlokasi di {BUSINESS.street}, {BUSINESS.district}, {BUSINESS.regency}.
             </p>
             <p>
-              Informasi lengkap mengenai profil, pengalaman, dan cakupan layanan perusahaan akan ditambahkan
-              setelah data tersedia.
+              Hubungi kami melalui WhatsApp untuk menanyakan produk, ketersediaan, dan kebutuhan proyek Anda.
             </p>
             <div className="check-grid">
-              {["Pilihan produk beragam", "Konsultasi kebutuhan", "Fokus pada kualitas", "Pelayanan profesional"].map((x) => (
+              {["Pilihan produk beragam", "Konsultasi kebutuhan", "Informasi lewat WhatsApp", "Toko di Purwokerto Timur"].map((x) => (
                 <span key={x}>
                   <i>
                     <Check size={14} />
@@ -149,7 +141,7 @@ export default function Home() {
             <SectionTitle
               eyebrow="Produk Pilihan"
               title="Temukan material untuk kebutuhan Anda."
-              description="Jelajahi pilihan kategori produk. Detail nama, ukuran, dan ketersediaan akan diperbarui sesuai data perusahaan."
+              description="Jelajahi pilihan kategori produk. Tanyakan ukuran dan ketersediaan langsung via WhatsApp."
             />
             <Link className="text-link" to="/products">
               Lihat Semua Produk <ArrowRight size={18} />

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
-import { BUSINESS } from "../utils/business";
+import { BUSINESS, LOGO } from "../utils/business";
 
-const DEFAULT_TITLE = `${BUSINESS.name} | Produk Aluminium & Material Konstruksi`;
+const DEFAULT_TITLE = `${BUSINESS.name} | Produk Aluminium & Material Konstruksi Purwokerto`;
 
 function upsert(selector, create, apply) {
   let el = document.head.querySelector(selector);
@@ -23,7 +23,7 @@ export function usePageMeta({ title, description, image, type = "website", noind
   useEffect(() => {
     const fullTitle = title ? `${title} | ${BUSINESS.name}` : DEFAULT_TITLE;
     const url = window.location.origin + window.location.pathname;
-    const img = image ? new URL(image, window.location.origin).href : null;
+    const img = new URL(image || LOGO.og, window.location.origin).href;
 
     document.title = fullTitle;
     if (description) {
@@ -35,7 +35,11 @@ export function usePageMeta({ title, description, image, type = "website", noind
     meta("property", "og:url", url);
     meta("property", "og:site_name", BUSINESS.name);
     meta("property", "og:locale", "id_ID");
-    if (img) meta("property", "og:image", img);
+    meta("property", "og:image", img);
+    meta("name", "twitter:card", "summary_large_image");
+    meta("name", "twitter:title", fullTitle);
+    if (description) meta("name", "twitter:description", description);
+    meta("name", "twitter:image", img);
     upsert('link[rel="canonical"]', "link", (el) => {
       el.setAttribute("rel", "canonical");
       el.setAttribute("href", url);

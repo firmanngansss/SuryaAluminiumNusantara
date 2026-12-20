@@ -7,6 +7,7 @@ import { Message } from "../components/States";
 import WhatsAppCta from "../components/WhatsAppCta";
 import { categories, products } from "../data/catalog";
 import { usePageMeta } from "../hooks/usePageMeta";
+import { BUSINESS } from "../utils/business";
 
 const PAGE_SIZE = 9;
 
@@ -14,7 +15,7 @@ export default function Products() {
   usePageMeta({
     title: "Katalog Produk",
     description:
-      "Katalog produk aluminium dan material konstruksi Central Aluminium Purwokerto. Cari produk, pilih kategori, dan konsultasikan via WhatsApp.",
+      `Katalog produk aluminium dan material konstruksi ${BUSINESS.name}, ${BUSINESS.city}. Cari produk, pilih kategori, dan konsultasikan via WhatsApp.`,
   });
   const [params, setParams] = useSearchParams();
   const category = params.get("category") ?? "";

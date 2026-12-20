@@ -193,11 +193,12 @@
   gap: 14px;
   align-items: center;
 }
-.image-badge strong {
-  font-size: 26px;
-  color: var(--orange);
+.image-badge img {
+  width: 44px;
+  height: 44px;
   border-right: 1px solid #526177;
   padding-right: 14px;
+  box-sizing: content-box;
 }
 .image-badge span {
   font-size: 9px;

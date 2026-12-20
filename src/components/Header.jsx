@@ -1,4 +1,4 @@
-import { Clock, MapPin, Menu, Phone, X } from "lucide-react";
+import { MapPin, Menu, Phone, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import Button from "./Button";
@@ -31,10 +31,10 @@ export default function Header() {
           <span>Solusi material aluminium untuk kebutuhan Anda</span>
           <div>
             <span>
-              <MapPin size={14} /> Purwokerto, Jawa Tengah
+              <MapPin size={14} /> {BUSINESS.district}, {BUSINESS.regency}
             </span>
             <span>
-              <Clock size={14} /> Jam operasional: {BUSINESS.hours ?? "[Placeholder]"}
+              <Phone size={14} /> {BUSINESS.phoneDisplay}
             </span>
           </div>
         </div>

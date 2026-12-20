@@ -1,10 +1,10 @@
-import { Package, ShieldCheck, Target } from "lucide-react";
+import { MessageCircle, Package, Target } from "lucide-react";
 import SectionTitle from "./SectionTitle";
 
 const items = [
-  [Package, "Produk Terpilih", "Pilihan produk untuk berbagai kebutuhan proyek dan konstruksi."],
-  [Target, "Solusi Tepat Guna", "Konsultasi untuk membantu menemukan material yang sesuai."],
-  [ShieldCheck, "Layanan Profesional", "Komunikasi yang jelas dan pelayanan yang dapat diandalkan."],
+  [Package, "Pilihan Produk", "Aluminium dan material konstruksi untuk berbagai kebutuhan."],
+  [Target, "Konsultasi Kebutuhan", "Sampaikan kebutuhan Anda agar kami bantu carikan produk yang sesuai."],
+  [MessageCircle, "Mudah Dihubungi", "Tanya produk dan ketersediaan langsung lewat WhatsApp."],
 ];
 
 export default function Advantages() {
@@ -13,8 +13,8 @@ export default function Advantages() {
       <div className="container">
         <SectionTitle
           eyebrow="Mengapa Memilih Kami"
-          title="Partner yang memahami kebutuhan material Anda."
-          description="Kami mengutamakan pengalaman yang mudah, informatif, dan profesional sejak konsultasi hingga pemilihan produk."
+          title="Cara mudah menemukan material yang Anda butuhkan."
+          description="Dari melihat katalog sampai bertanya ke toko, semuanya bisa dilakukan dari satu website."
           center
         />
         <div className="why-grid">

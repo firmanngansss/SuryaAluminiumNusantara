@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Check, Clock, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 import { useState } from "react";
 import Button from "../components/Button";
 import PageHero from "../components/PageHero";
@@ -6,6 +6,7 @@ import SectionTitle from "../components/SectionTitle";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { categories } from "../data/catalog";
 import { BUSINESS } from "../utils/business";
+import { localBusinessJsonLd } from "../utils/seo";
 import { whatsappUrl } from "../utils/whatsapp";
 import { validateInquiry } from "../utils/validation";
 
@@ -14,7 +15,8 @@ const empty = { name: "", phone: "", email: "", category: "", message: "" };
 export default function Contact() {
   usePageMeta({
     title: "Kontak",
-    description: "Hubungi Central Aluminium Purwokerto via WhatsApp untuk informasi produk aluminium dan material konstruksi.",
+    description: `Hubungi ${BUSINESS.name} di ${BUSINESS.address} atau via WhatsApp ${BUSINESS.phoneDisplay} untuk informasi produk aluminium dan material konstruksi.`,
+    jsonLd: localBusinessJsonLd(),
   });
   const [form, setForm] = useState(empty);
   const [errors, setErrors] = useState({});
@@ -36,7 +38,7 @@ export default function Contact() {
     if (Object.keys(found).length) return;
     const url = whatsappUrl(
       [
-        "Halo Central Aluminium, saya ingin bertanya.",
+        `Halo ${BUSINESS.name}, saya ingin bertanya.`,
         `Nama: ${form.name.trim()}`,
         `No. WhatsApp: ${form.phone.trim()}`,
         form.email.trim() && `Email: ${form.email.trim()}`,
@@ -51,11 +53,11 @@ export default function Contact() {
   };
 
   const info = [
-    [Phone, "WHATSAPP / TELEPON", `${BUSINESS.phoneDisplay} (${BUSINESS.owner})`],
-    [Mail, "EMAIL", BUSINESS.email ?? "[Email perusahaan]"],
-    [MapPin, "ALAMAT", BUSINESS.address ?? "[Alamat lengkap perusahaan], Purwokerto"],
-    [Clock, "JAM OPERASIONAL", BUSINESS.hours ?? "[Hari dan jam operasional]"],
-  ];
+    [Phone, "WHATSAPP / TELEPON", BUSINESS.phoneDisplay],
+    [MapPin, "ALAMAT", BUSINESS.address],
+    BUSINESS.email && [Mail, "EMAIL", BUSINESS.email],
+    BUSINESS.hours && [Clock, "JAM OPERASIONAL", BUSINESS.hours],
+  ].filter(Boolean);
 
   return (
     <>
@@ -68,7 +70,7 @@ export default function Contact() {
         <div className="container contact-grid">
           <div className="contact-copy">
             <SectionTitle eyebrow="Informasi Kontak" title="Kami siap membantu." />
-            <p>Email, alamat, dan jam operasional akan diperbarui setelah data resmi tersedia.</p>
+            <p>Kunjungi toko kami atau hubungi lewat WhatsApp untuk menanyakan produk dan kebutuhan proyek Anda.</p>
             <div className="contact-list">
               {info.map(([Icon, label, value]) => (
                 <div key={label}>
@@ -82,11 +84,13 @@ export default function Contact() {
                 </div>
               ))}
             </div>
-            <div className="map-placeholder">
+            <a className="map-link" href={BUSINESS.mapsUrl} target="_blank" rel="noopener noreferrer">
               <MapPin size={30} />
-              <strong>Google Maps</strong>
-              <span>Peta akan ditampilkan setelah alamat tersedia.</span>
-            </div>
+              <strong>Lihat lokasi di Google Maps</strong>
+              <span>
+                {BUSINESS.address} <ExternalLink size={12} aria-hidden="true" />
+              </span>
+            </a>
           </div>
           <form className="contact-form" onSubmit={submit} noValidate>
             <span className="form-label">FORMULIR PERTANYAAN</span>
