@@ -47,29 +47,9 @@
   text-align: left;
 }
 .logo-mark {
-  width: 36px;
-  height: 38px;
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  gap: 3px;
-  transform: skew(-9deg);
-}
-.logo-mark span {
-  display: block;
-  width: 9px;
-  background: var(--orange);
-}
-.logo-mark span:nth-child(1) {
-  height: 23px;
-}
-.logo-mark span:nth-child(2) {
-  height: 34px;
-  background: var(--navy);
-}
-.logo-mark span:nth-child(3) {
-  height: 28px;
-  background: var(--silver);
+  width: 42px;
+  height: 42px;
+  flex: none;
 }
 .logo strong,
 .logo small {
@@ -80,8 +60,8 @@
   letter-spacing: 0.08em;
 }
 .logo small {
-  font-size: 8px;
-  letter-spacing: 0.35em;
+  font-size: 9px;
+  letter-spacing: 0.42em;
   margin-top: 3px;
 }
 .nav {

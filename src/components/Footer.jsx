@@ -11,8 +11,7 @@ export default function Footer() {
       <div className="container footer-grid">
         <div className="footer-brand">
           <Logo light />
-          <p>Partner untuk kebutuhan produk aluminium dan material konstruksi di Purwokerto.</p>
-          <span>Sebagian informasi perusahaan masih berupa placeholder.</span>
+          <p>Produk aluminium dan material konstruksi di {BUSINESS.district}, {BUSINESS.regency}.</p>
         </div>
         <div>
           <h4>Navigasi</h4>
@@ -33,7 +32,7 @@ export default function Footer() {
           <h4>Kontak</h4>
           <p>
             <MapPin size={17} />
-            {BUSINESS.address ?? "[Alamat perusahaan], Purwokerto"}
+            {BUSINESS.address}
           </p>
           <p>
             <Phone size={17} />
@@ -41,10 +40,12 @@ export default function Footer() {
               {BUSINESS.phoneDisplay}
             </a>
           </p>
-          <p>
-            <Mail size={17} />
-            {BUSINESS.email ?? "[Email perusahaan]"}
-          </p>
+          {BUSINESS.email && (
+            <p>
+              <Mail size={17} />
+              {BUSINESS.email}
+            </p>
+          )}
         </div>
       </div>
       <div className="container copyright">
