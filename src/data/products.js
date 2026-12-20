@@ -12,8 +12,11 @@
 //   code          (opsional) kode produk
 //
 // ISI DI BAWAH adalah katalog UMUM (jenis produk aluminium yang lazim dijual), bukan data resmi
-// Central Aluminium: tanpa ukuran, harga, maupun klaim stok. Hapus produk yang tidak dijual,
+// Surya Aluminium Nusantara: tanpa ukuran, harga, maupun klaim stok. Hapus produk yang tidak dijual,
 // tambahkan yang ada, lalu isi ukuran/finishing asli dan foto produk sendiri.
+// Foto produk: simpan di public/images/products/ (disarankan .webp, mis. profil-kusen-aluminium.webp),
+// lalu isi image: "/images/products/profil-kusen-aluminium.webp". Selama image null, situs menampilkan
+// ilustrasi pengganti (bukan foto produk asli).
 // Fakta paduan 6063 (kusen, pintu, jendela; hasil anodize baik; temper T5/T6) merujuk ke Hydro:
 // https://integration.hydro.com/en/global/aluminium/products/extruded-profiles/alloys-for-extruded-profiles/6063-alloy/
 export const products = [

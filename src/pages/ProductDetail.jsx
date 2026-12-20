@@ -9,6 +9,7 @@ import { Message } from "../components/States";
 import { getProductBySlug, getRelatedProducts } from "../data/catalog";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { assetUrl } from "../utils/assets";
+import { BUSINESS } from "../utils/business";
 import { productMessage, whatsappUrl } from "../utils/whatsapp";
 
 export default function ProductDetail() {
@@ -21,7 +22,7 @@ export default function ProductDetail() {
     product
       ? {
           title: `${product.name} - ${product.category}`,
-          description: `${product.name} (${product.category}) di Central Aluminium Purwokerto. Konsultasikan harga, spesifikasi, dan ketersediaan via WhatsApp.`,
+          description: `${product.name} (${product.category}) di ${BUSINESS.name}, ${BUSINESS.city}. Konsultasikan harga, spesifikasi, dan ketersediaan via WhatsApp.`,
           image: product.image ? assetUrl(product.image) : undefined,
           jsonLd: {
             "@context": "https://schema.org",
